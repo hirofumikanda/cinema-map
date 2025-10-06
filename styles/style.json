@@ -1,0 +1,23 @@
+{
+  "version": 8,
+  "sources": {
+    "pale": {
+      "type": "raster",
+      "tiles": ["https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png"],
+      "minzoom": 0,
+      "maxzoom": 18,
+      "attribution": "<a href=\"https://maps.gsi.go.jp/development/ichiran.html#pale\" target=\"_blank\">地理院タイル</a>"
+    }
+  },
+  "glyphs": "font/{fontstack}/{range}.pbf",
+  "layers": [
+    {
+      "id": "pale",
+      "type": "raster",
+      "source": "pale",
+      "paint": {
+        "raster-opacity": 0.4
+      }
+    }
+  ]
+}
