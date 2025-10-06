@@ -27,12 +27,11 @@ const ChainSelector = ({ selectedChain, onChainChange }: ChainSelectorProps) => 
           cursor: "pointer"
         }}
       >
-        <option value="all">全てのコンビニ</option>
-        <option value="セブンイレブン">セブンイレブン</option>
-        <option value="ファミリーマート">ファミリーマート</option>
-        <option value="ローソン">ローソン</option>
-        <option value="サンクス">サンクス</option>
-        <option value="ミニストップ">ミニストップ</option>
+        <option value="all">全てのシネマ</option>
+        <option value="109シネマズ">109シネマズ</option>
+        <option value="TOHOシネマズ">TOHOシネマズ</option>
+        <option value="MOVIX">MOVIX</option>
+        <option value="イオンシネマ">イオンシネマ</option>
       </select>
     </div>
   );

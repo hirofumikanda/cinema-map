@@ -4,11 +4,10 @@ interface LegendProps {
 
 const Legend = ({ selectedChain }: LegendProps) => {
   const legendItems = [
-    { chain: "セブンイレブン", color: "rgb(255, 0, 0)", variants: ["セブンイレブン", "7-Eleven"] },
-    { chain: "ファミリーマート", color: "rgb(0, 128, 0)", variants: ["ファミリーマート", "ファミマ"] },
-    { chain: "ローソン", color: "rgb(64, 158, 255)", variants: ["ローソン", "LAWSON"] },
-    { chain: "ミニストップ", color: "rgb(0, 0, 255)", variants: ["ミニストップ", "Mini Stop"] },
-    { chain: "サンクス", color: "rgb(255, 215, 0)", variants: ["サンクス"] }
+    { chain: "109シネマズ", color: "rgb(255, 0, 0)", variants: ["109"], image: "/cinema-map/img/109.png" },
+    { chain: "TOHOシネマズ", color: "rgb(0, 128, 0)", variants: ["TOHO", "Toho"], image: "/cinema-map/img/toho.png" },
+    { chain: "MOVIX", color: "rgb(0, 128, 0)", variants: ["MOVIX", "ムービックス"], image: "/cinema-map/img/smt.png" },
+    { chain: "イオンシネマ", color: "rgb(0, 128, 0)", variants: ["イオン"], image: "/cinema-map/img/aeon.png" },
   ];
 
   // 選択されたチェーンがある場合は、そのチェーンのみ表示
@@ -24,7 +23,7 @@ const Legend = ({ selectedChain }: LegendProps) => {
       borderRadius: "6px",
       boxShadow: "0 2px 4px rgba(0,0,0,0.1)",
       padding: "12px",
-      minWidth: "150px"
+      minWidth: "100px"
     }}>
       <h4 style={{
         margin: "0 0 8px 0",
@@ -41,32 +40,34 @@ const Legend = ({ selectedChain }: LegendProps) => {
           marginBottom: "6px",
           fontSize: "12px"
         }}>
-          <div style={{
-            width: "16px",
-            height: "16px",
-            backgroundColor: item.color,
-            borderRadius: "3px",
-            marginRight: "8px",
-            border: "1px solid #ddd"
-          }}></div>
+          <img 
+            src={item.image} 
+            alt={item.chain}
+            style={{
+              width: "24px",
+              height: "24px",
+              marginRight: "8px",
+              objectFit: "contain"
+            }}
+            onError={(e) => {
+              // 画像が読み込めない場合は色付きの四角形にフォールバック
+              const target = e.target as HTMLImageElement;
+              target.style.display = 'none';
+              const fallbackDiv = document.createElement('div');
+              fallbackDiv.style.width = '24px';
+              fallbackDiv.style.height = '24px';
+              fallbackDiv.style.backgroundColor = item.color;
+              fallbackDiv.style.borderRadius = '3px';
+              fallbackDiv.style.marginRight = '8px';
+              fallbackDiv.style.border = '1px solid #ddd';
+              target.parentNode?.insertBefore(fallbackDiv, target);
+            }}
+          />
           <div>
             <div style={{ fontWeight: "500", color: "#333" }}>{item.chain}</div>
           </div>
         </div>
       ))}
-      {selectedChain === "all" && (
-        <div style={{
-          marginTop: "8px",
-          paddingTop: "8px",
-          borderTop: "1px solid #eee",
-          fontSize: "10px",
-          color: "#666"
-        }}>
-          • 店舗アイコン: 各チェーンの位置
-          <br />
-          • カバレッジエリア: 推定商圏範囲
-        </div>
-      )}
     </div>
   );
 };

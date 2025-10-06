@@ -1,22 +1,22 @@
 {
   "version": 8,
   "sources": {
-    "pale": {
+    "osm": {
       "type": "raster",
-      "tiles": ["https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png"],
+      "tiles": ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
       "minzoom": 0,
-      "maxzoom": 18,
-      "attribution": "<a href=\"https://maps.gsi.go.jp/development/ichiran.html#pale\" target=\"_blank\">地理院タイル</a>"
+      "maxzoom": 19,
+      "attribution": "&copy; <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\">OpenStreetMap</a> contributors"
     }
   },
   "glyphs": "font/{fontstack}/{range}.pbf",
   "layers": [
     {
-      "id": "pale",
+      "id": "osm",
       "type": "raster",
-      "source": "pale",
+      "source": "osm",
       "paint": {
-        "raster-opacity": 0.4
+        "raster-opacity": 0.3
       }
     }
   ]

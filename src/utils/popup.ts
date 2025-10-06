@@ -35,14 +35,8 @@ const buildPopupContent = (feature: MapGeoJSONFeature): string => {
   for (const key in props) {
     let label = key;
     let value = props[key];
-    if (key === "brand") label = "ブランド名";
-    if (key === "name") label = "店名";
+    if (key === "name") label = "映画館";
     if (key === "id") continue;
-    if (key === "category") continue;
-    if (key === "websites") continue;
-    if (key === "theme") continue;
-    if (key === "type") continue;
-    if (key === "confidence") continue;
     if (Object.prototype.hasOwnProperty.call(props, key)) {
       html += `
         <tr>

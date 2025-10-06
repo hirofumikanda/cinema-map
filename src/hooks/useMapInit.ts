@@ -52,38 +52,54 @@ const useMapInit = (onMapLoad?: (map: maplibregl.Map) => void) => {
             "case",
             [
               "any",
-              ["in", "ローソン", ["get", "name"]],
-              ["in", "LAWSON", ["get", "name"]],
-              ["in", "Lawson", ["get", "name"]]
+              ["in", "109", ["get", "name"]],
             ],
-            "water",
+            "ichimarukyu",
             [
               "any",
-              ["in", "ファミリーマート", ["get", "name"]],
-              ["in", "FamilyMart", ["get", "name"]],
-              ["in", "ファミマ", ["get", "name"]]
+              ["in", "MOVIX", ["get", "name"]],
+              ["in", "ムービックス", ["get", "name"]],
             ],
-            "green",
+            "smt",
             [
               "any",
-              ["in", "セブンイレブン", ["get", "name"]],
-              ["in", "7-Eleven", ["get", "name"]],
-              ["in", "Seven-Eleven", ["get", "name"]],
-              ["in", "セブン-イレブン", ["get", "name"]]
+              ["in", "イオン", ["get", "name"]],
             ],
-            "red",
+            "aeon",
             [
               "any",
-              ["in", "ミニストップ", ["get", "name"]],
-              ["in", "Mini Stop", ["get", "name"]],
-              ["in", "Ministop", ["get", "name"]]
+              ["in", "TOHO", ["get", "name"]],
+              ["in", "Toho", ["get", "name"]],
             ],
-            "blue",
-            ["any", ["in", "サンクス", ["get", "name"]]],
-            "gold",
-            "black"
+            "toho",
+            "cinema"
           ],
-          "icon-size": 0.1,
+          "icon-size": [
+            "case",
+            [
+              "any",
+              ["in", "109", ["get", "name"]],
+            ],
+            0.15,
+            [
+              "any",
+              ["in", "MOVIX", ["get", "name"]],
+              ["in", "ムービックス", ["get", "name"]],
+            ],
+            0.2,
+            [
+              "any",
+              ["in", "イオン", ["get", "name"]],
+            ],
+            0.2,
+            [
+              "any",
+              ["in", "TOHO", ["get", "name"]],
+              ["in", "Toho", ["get", "name"]],
+            ],
+            0.2,
+            0.05
+          ],
           "icon-allow-overlap": true
         },
         paint: {

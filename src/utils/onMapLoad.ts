@@ -1,16 +1,14 @@
 import maplibregl from "maplibre-gl";
 
 export async function onMapLoad(map: maplibregl.Map) {
-  const red = await map.loadImage("img/red.png");
-  map.addImage("red", red.data);
-  const blue = await map.loadImage("img/blue.png");
-  map.addImage("blue", blue.data);
-  const green = await map.loadImage("img/green.png");
-  map.addImage("green", green.data);
-  const water = await map.loadImage("img/water.png");
-  map.addImage("water", water.data);
-  const gold = await map.loadImage("img/gold.png");
-  map.addImage("gold", gold.data);
-  const black = await map.loadImage("img/black.png");
-  map.addImage("black", black.data);
+  const cinema = await map.loadImage("img/cinema.png");
+  map.addImage("cinema", cinema.data);
+  const smt = await map.loadImage("img/smt.png");
+  map.addImage("smt", smt.data);
+  const toho = await map.loadImage("img/toho.png");
+  map.addImage("toho", toho.data);
+  const ichimarukyu = await map.loadImage("img/109.png");
+  map.addImage("ichimarukyu", ichimarukyu.data);
+  const aeon = await map.loadImage("img/aeon.png");
+  map.addImage("aeon", aeon.data);
 }
