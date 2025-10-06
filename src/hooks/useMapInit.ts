@@ -95,10 +95,11 @@ const useMapInit = (onMapLoad?: (map: maplibregl.Map) => void) => {
 
       onMapLoadUtil(map);
       onMapLoad?.(map);
+      
+      // Setup handlers after layers are added
+      setupPopupHandler(map);
+      setupPointerHandler(map);
     });
-
-    setupPopupHandler(map);
-    setupPointerHandler(map);
 
     return () => {
       if (vectorTileSourceRef.current) {
